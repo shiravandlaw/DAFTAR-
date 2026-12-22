@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفتر خرج ماهانه</title>
+<meta name="claude:search" content="دفتر خرج ماهانه، حسابداری شخصی به فارسی. هزینه‌ها با دسته‌بندی و تاریخ شمسی ثبت می‌شوند و جمع ماه و بودجه نمایش داده می‌شود.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4ee;--card:#fbfdfb;--ink:#14324a;--soft:#587084;--line:#c5d8cc;--red:#b3364a;--green:#1e7458;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c22;--card:#162830;--ink:#e3eee8;--soft:#98b0b2;--line:#2c4750;--red:#f0808f;--green:#63c7a2;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c22;--card:#162830;--ink:#e3eee8;--soft:#98b0b2;--line:#2c4750;--red:#f0808f;--green:#63c7a2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 Vazirmatn,Tahoma,sans-serif}
+main{max-width:560px;margin:auto;padding:16px}
+h1{font-size:17px;margin:0}h2{font-size:15px;margin:24px 0 8px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.total{font-size:40px;font-weight:800;border-bottom:4px double var(--red);margin:4px 0 8px}
+.total small{font-size:15px;font-weight:400;color:var(--soft)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.over{color:var(--red)}.over+.bar i{background:var(--red)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;min-width:0;width:100%}
+button{cursor:pointer;width:auto}
+.main{grid-column:1/-1;background:var(--ink);color:var(--bg);font-weight:600}
+.wide{grid-column:1/-1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.row span{color:var(--soft);font-size:13px;display:block}
+textarea{font:inherit;color:inherit;background:var(--card);border:1px dashed var(--line);border-radius:6px;padding:8px;width:100%;margin-bottom:8px}
+.del{border:0;background:none;color:var(--red);font-size:13px}
+.note{color:var(--soft);font-size:13px}
+#budgetBox{display:flex;gap:8px;margin-top:12px}
+h1{font-size:22px!important;font-weight:800}
+h1::before{content:'📒 '}
+h2{margin-top:28px!important;font-weight:800;display:flex;align-items:center;gap:8px}
+h2::before{content:'';width:10px;height:10px;background:#e8a33d;transform:rotate(45deg)}
+.hero{background:linear-gradient(135deg,#0f5e6b,#173a63);color:#fff;border-radius:22px;padding:16px 18px 20px;margin-top:12px}
+.hero nav{margin:0}.hero nav button{background:#ffffff1f;border:0;color:#fff;border-radius:99px;padding:4px 14px}
+.hero .total{border:0;text-align:center;font-size:clamp(30px,10vw,44px);margin:14px 0 4px}
+.hero .total small,.hero .note{color:#d5e8ee;display:block;text-align:center}
+.hero .note.over{color:#ffc2c9}
+.hero .bar{background:#ffffff2e;margin-top:10px}.hero .bar i{background:#f4bd5c}
+.bar,.bar i{border-radius:99px}
+form{border-radius:18px!important;padding:14px!important}
+input,select,textarea,button{border-radius:12px!important}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #e8a33d;outline-offset:1px}
+.main,form button.wide{background:#e8a33d;color:#20170a;border:0;font-weight:800;padding:11px}
+button:active{transform:scale(.97)}
+#list .row,#accs .row,#recs .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+#accs .row{border-inline-start:6px solid #0f8b8d}
+#recs .row{border-inline-start:6px solid #e8a33d}
+.badge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-style:normal;font-weight:800;margin-inline-end:8px}
+#fx .row{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid #2f9e6e;border-radius:14px;padding:10px 14px;margin-bottom:8px}
+main{padding-bottom:100px}
+#msg{text-align:center}
+.tabs{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{border:0;background:none;font-size:12px;line-height:1.5;padding:4px 10px;color:var(--soft)}
+.tabs b{display:block;font-size:20px}
+.tabs [aria-current=true]{color:var(--ink);font-weight:800;background:var(--bg)}
+.tabs .plus b{background:#e8a33d;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;margin:-20px auto 0}
+</style>
+</head>
+<body>
+<main>
+<h1>دفتر خرج ماهانه</h1>
+<div id="msg" class="note" role="status">در حال آماده‌سازی…</div>
+<div class="hero"><nav><button id="prev">ماه قبل</button><strong id="month"></strong><button id="next">ماه بعد</button></nav>
+<div class="total"><span id="total">۰</span> <small>ریال</small></div>
+<div id="left" class="note"></div><div class="bar"><i id="fill" style="width:0"></i></div>
+
+</div>
+<section data-p="home"><h2>حساب‌ها</h2><div id="accs"></div>
+<form id="af">
+<input id="an" placeholder="نام حساب، مثلاً ملت" maxlength="40" aria-label="نام حساب">
+<input id="ao" inputmode="numeric" placeholder="موجودی فعلی (ریال)" aria-label="موجودی">
+<button class="wide">افزودن حساب</button>
+</form>
+
+<h2>پشتیبان‌گیری</h2>
+<button type="button" id="exp">دریافت فایل پشتیبان</button>
+<label class="note" style="display:block;margin-top:10px">بازیابی از فایل پشتیبان<input id="imp" type="file" accept=".json"></label>
+</section><section data-p="add" hidden><h2>ثبت تراکنش</h2>
+<textarea id="sms" rows="3" placeholder="متن پیامک بانک را اینجا بچسبانید تا فرم پر شود" aria-label="پیامک بانک"></textarea>
+<form id="f">
+<select id="type" aria-label="نوع"><option value="out">برداشت / خرج</option><option value="in">واریز / درآمد</option></select>
+<select id="acc" aria-label="حساب"></select>
+<input id="amount" inputmode="numeric" placeholder="مبلغ (ریال)" aria-label="مبلغ">
+<select id="cat" aria-label="دسته"><option>خوراک</option><option>مسکن و اجاره</option><option>رفت‌وآمد</option><option>قبض‌ها</option><option>خرید</option><option>درمان</option><option>تفریح</option><option>آموزش</option><option>قسط و بدهی</option><option>سایر</option></select>
+<input id="date" type="hidden">
+<div class="wide" style="display:flex;gap:8px"><select id="jd" aria-label="روز"></select><select id="jm" aria-label="ماه"></select><select id="jy" aria-label="سال"></select></div>
+<input id="desc" placeholder="توضیح (اختیاری)" maxlength="100" aria-label="توضیح">
+<label class="wide"><input type="checkbox" id="rep" style="width:auto"> هر ماه خودکار تکرار شود</label>
+<button class="main" id="save" disabled>ثبت</button>
+</form>
+
+<h2>تکرارهای ماهانه</h2><div id="recs"></div>
+</section><section data-p="report" hidden><h2>سهم هر دسته</h2><div id="cats"></div>
+<h2>تراکنش‌های این ماه</h2><div id="list"></div>
+</section><section data-p="fx" hidden><h2>دارایی ارزی</h2><div id="fxTotal" class="note"></div><div id="fx"></div>
+<form id="xf">
+<select id="fc" aria-label="ارز"><option>دلار</option><option>یورو</option><option>درهم</option><option>لیر</option><option>منات</option><option>پوند</option><option>تتر</option></select>
+<input id="fq" inputmode="decimal" placeholder="مقدار" aria-label="مقدار">
+<input id="fr" class="wide" inputmode="numeric" placeholder="نرخ هر واحد به ریال (اختیاری)" aria-label="نرخ">
+<textarea id="fm" class="wide" rows="3" maxlength="500" placeholder="توضیح این مبلغ (اختیاری)" aria-label="توضیح این مبلغ" style="margin:0"></textarea>
+<button class="wide">ثبت ارز</button>
+</form>
+<h2>توضیحات مهم</h2>
+<textarea id="fn" rows="6" maxlength="5000" placeholder="مثلاً نرخ خرید، تاریخ خرید یا جای نگهداری" aria-label="توضیحات ارز"></textarea>
+<button id="fnSave" type="button">ذخیره‌ی توضیحات</button>
+
+</section><section data-p="report" hidden><h2>بودجه‌ی ماهانه</h2>
+<div id="budgetBox"><input id="budget" inputmode="numeric" placeholder="بودجه به ریال" aria-label="بودجه"><button id="setB" disabled>ذخیره</button></div>
+</section><section data-p="debt" hidden>
+<h2>بدهکاری‌ها</h2><div id="dTotal" class="note"></div><div id="debts"></div>
+<form id="df"><input id="dw" placeholder="به چه کسی" maxlength="40" aria-label="طلبکار"><input id="da" inputmode="numeric" placeholder="مبلغ (ریال)" aria-label="مبلغ بدهی"><input id="dd" class="wide" placeholder="سررسید، مثلاً ۱۵ دی (اختیاری)" maxlength="30" aria-label="سررسید"><textarea id="dn" class="wide" rows="2" maxlength="500" placeholder="بابت چه چیزی بدهکارید؟" aria-label="توضیح بدهی" style="margin:0"></textarea><button class="wide">ثبت بدهی</button></form>
+<h2>پرداخت بخشی از بدهی</h2>
+<form id="pf"><select id="ps" aria-label="بدهی"></select><input id="pa" inputmode="numeric" placeholder="مبلغ پرداختی" aria-label="مبلغ پرداختی"><button class="wide">ثبت پرداخت</button></form>
+</section>
+</main>
+<nav class="tabs"><button data-t="home"><b>🏠</b>خانه</button><button data-t="report"><b>📊</b>گزارش</button><button data-t="add" class="plus"><b>➕</b>ثبت</button><button data-t="fx"><b>💵</b>ارز</button><button data-t="debt"><b>🤝</b>بدهی</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>n.toLocaleString('fa-IR');
+const money=n=>fa(Math.round(n*10));
+const num=s=>Number(s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,''));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>new Date(s+'T12:00:00');
+const part=(d,t)=>parseInt(new Intl.DateTimeFormat('en-US-u-ca-persian',{[t]:'numeric'}).formatToParts(d).find(p=>p.type===t).value,10);
+const key=d=>part(d,'year')+'/'+part(d,'month');
+const jfmt=(d,o)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o).format(d);
+let items={},budget=0,view=new Date(),store=null,asking=null;
+view.setHours(12,0,0,0);
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function render(){
+  $('month').textContent=jfmt(view,{month:'long',year:'numeric'});
+  const rows=Object.entries(items).filter(([,x])=>!x.kind&&key(parse(x.date))===key(view)).sort((a,b)=>b[1].date.localeCompare(a[1].date)||b[0].localeCompare(a[0]));
+  const outs=rows.filter(([,x])=>x.type!=='in');
+  const sum=outs.reduce((s,[,x])=>s+x.amount,0);
+  drawAccounts();
+  $('total').textContent=money(sum);
+  $('left').textContent=!budget?'برای دیدن مانده، در بخش گزارش بودجه تعیین کنید.':sum>budget?`${money(sum-budget)} ریال بیشتر از بودجه`:`${money(budget-sum)} ریال تا سقف بودجه مانده`;
+  $('left').className=budget&&sum>budget?'note over':'note';
+  $('fill').style.width=budget?Math.min(100,sum/budget*100)+'%':'0';
+  const by={};outs.forEach(([,x])=>by[x.cat]=(by[x.cat]||0)+x.amount);
+  $('cats').replaceChildren(...Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{
+    const w=el('div',null,'');const r=el('div',null,'row');r.style.border=0;r.append(el('b',c),el('div',`${money(v)} (${fa(Math.round(v/sum*100))}٪)`));
+    const b=el('div',null,'bar'),i=el('i');i.style.width=v/sum*100+'%';b.append(i);w.append(r,b);return w}));
+  if(!outs.length)$('cats').append(el('div','هنوز خرجی برای این ماه ثبت نشده.','note'));
+  $('list').replaceChildren(...rows.map(([id,x])=>{
+    const r=el('div',null,'row'),a=el('div'),z=el('div');
+    a.append(el('b',(x.type==='in'?'💰':({'خوراک':'🍲','مسکن و اجاره':'🏠','رفت‌وآمد':'🚕','قبض‌ها':'🧾','خرید':'🛍️','درمان':'💊','تفریح':'🎬','آموزش':'📚','قسط و بدهی':'🏦'}[x.cat]||'📌'))+' '+(x.desc||x.cat)),el('span',[x.cat,items[x.acc]?.name,jfmt(parse(x.date),{day:'numeric',month:'long'})].filter(Boolean).join('، ')));
+    const v=el('b',(x.type==='in'?'+':'')+money(x.amount));if(x.type==='in')v.style.color='var(--green)';
+    z.append(v,delBtn(id));r.append(a,z);return r}));
+}
+function delBtn(id){const d=el('button',asking===id?'تأیید حذف':'حذف','del');d.type='button';d.onclick=()=>{if(asking!==id){asking=id;render();return}asking=null;run(()=>store.del(id))};return d}
+let debtEdit=null;
+function drawDebt(){
+  const ds=Object.entries(items).filter(([,x])=>x.kind==='debt'),sel=$('ps').value;
+  $('debts').replaceChildren(...ds.map(([id,x])=>{const r=el('div',null,'row'),a=el('div');a.append(el('b',x.who),el('span',`${money(x.amount)} ریال${x.due?'، سررسید '+x.due:''}`));if(x.note){const n=el('span','بابت: '+x.note);n.style.whiteSpace='pre-wrap';a.append(n)}
+    const ed=el('button','ویرایش','del'),btns=el('div');ed.type='button';ed.style.color='var(--ink)';
+    ed.onclick=()=>{debtEdit=id;$('dw').value=x.who;$('da').value=money(x.amount);$('dd').value=x.due||'';$('dn').value=x.note||'';$('df').scrollIntoView({block:'center'});$('dn').focus()};
+    btns.append(ed,delBtn(id));r.append(a,btns);return r}));
+  $('dTotal').textContent=ds.length?`جمع بدهی: ${money(ds.reduce((s,[,x])=>s+x.amount,0))} ریال`:'بدهی ثبت نشده است.';
+  $('ps').replaceChildren(...ds.map(([id,x])=>new Option(x.who,id)));if(items[sel])$('ps').value=sel;
+}
+let fxEdit=null;
+function drawFx(){
+  if(!$('fn').dataset.dirty)$('fn').value=items.fxnote?.text||'';
+  let total=0;const sums={};
+  $('fx').replaceChildren(...Object.entries(items).filter(([,x])=>x.kind==='fx').map(([id,x])=>{
+    total+=x.qty*x.rate;sums[x.cur]=(sums[x.cur]||0)+x.qty;
+    const r=el('div',null,'row'),a=el('div');
+    a.append(el('b',`${x.qty.toLocaleString('fa-IR',{maximumFractionDigits:4})} ${x.cur}`),el('span',x.rate?`ارزش: ${fa(Math.round(x.qty*x.rate))} ریال (نرخ ${fa(x.rate)})`:'نرخ وارد نشده'));
+    a.append(el('span',x.at?'تاریخ ثبت: '+jfmt(parse(x.at),{day:'numeric',month:'long',year:'numeric'}):''));
+    const ed=el('button','ویرایش','del'),btns=el('div');ed.type='button';ed.style.color='var(--ink)';
+    ed.onclick=()=>{fxEdit=id;$('fc').value=x.cur;$('fq').value=String(x.qty);$('fr').value=x.rate?fa(x.rate):'';$('fm').value=x.note||'';$('msg').textContent='در حال ویرایش '+x.cur+'؛ پس از تغییر «ثبت ارز» را بزنید.';$('xf').scrollIntoView({block:'center'});$('fq').focus()};
+    btns.append(ed,delBtn(id));r.append(a,btns);{const n=el('span',x.note);n.style.whiteSpace='pre-wrap';a.append(n)}return r}));
+  const lines=Object.entries(sums).map(([c,q])=>`${q.toLocaleString('fa-IR',{maximumFractionDigits:4})} ${c}`);
+  if(total)lines.push(`ارزش ریالی (موارد دارای نرخ): ${fa(Math.round(total))} ریال`);
+  $('fxTotal').style.whiteSpace='pre-line';
+  $('fxTotal').textContent=lines.length?['کل دارایی ارزی:',...lines,'','فهرست مبالغ ثبت‌شده:'].join('\n'):'هنوز ارزی ثبت نشده است.';
+}
+function drawAccounts(){
+  drawFx();drawDebt();
+  const all=Object.entries(items),accs=all.filter(([,x])=>x.kind==='acc');
+  const line=(id,title,sub)=>{const r=el('div',null,'row'),a=el('div');a.append(el('b',title),el('span',sub));r.append(a,delBtn(id));return r};
+  $('accs').replaceChildren(...accs.map(([id,a])=>{const bal=all.reduce((s,[,x])=>!x.kind&&x.acc===id?s+(x.type==='in'?x.amount:-x.amount):s,a.open);const card=line(id,a.name,`موجودی: ${money(bal)} ریال`),short=a.name.replace(/^بانک\s*/,'')||a.name;
+    const badge=el('i',[...short][0],'badge');badge.style.background=({'ش':'#7a4fb5','ب':'#0f7c8c','ص':'#a8581c'})[short[0]]||'#46607a';
+    card.querySelector('b').prepend(badge);return card}));
+  $('recs').replaceChildren(...all.filter(([,x])=>x.kind==='rec').map(([id,x])=>line(id,x.desc||x.cat,`${money(x.amount)} ریال، روز ${fa(x.day)} هر ماه`)));
+  if(!$('recs').children.length)$('recs').append(el('div','موردی ندارید.','note'));
+  const sel=$('acc').value;
+  $('acc').replaceChildren(new Option('بدون حساب',''),...accs.map(([id,a])=>new Option(a.name,id)));
+  $('acc').value=items[sel]?sel:'';
+}
+async function autoAdd(){
+  const now=new Date();now.setHours(12,0,0,0);const m=key(now),today=part(now,'day');
+  for(const [id,r] of Object.entries(items).filter(([,x])=>x.kind==='rec'&&x.last!==m)){
+    const d=new Date(now);d.setDate(d.getDate()-today+Math.min(r.day,today));
+    let len=new Date(now);len.setDate(len.getDate()+32-today);len.setDate(len.getDate()-part(len,'day'));
+    if(today<Math.min(r.day,part(len,'day')))continue;
+    const {kind,day,last,...x}=r;
+    await run(async()=>{await store.add(id+'-'+m.replace('/','-'),{...x,date:iso(d)});await store.add(id,{...r,last:m})});
+  }
+  render();
+}
+async function run(fn){try{await fn();return true}catch(e){$('msg').textContent='ذخیره نشد. اتصال را بررسی کنید و دوباره امتحان کنید.';return false}}
+
+function local(){
+  const K='daftar-kharj';
+  try{const s=JSON.parse(localStorage.getItem(K));if(s){items=s.items||{};budget=s.budget||0}}catch(e){}
+  const write=()=>{localStorage.setItem(K,JSON.stringify({items,budget}));render()};
+  store={add:async(id,x)=>{items[id]=x;write()},del:async id=>{delete items[id];write()},budget:async v=>{budget=v;write()}};
+  ready('اطلاعات فقط در همین مرورگر ذخیره می‌شود.');
+}
+function ready(m){$('save').disabled=$('setB').disabled=false;$('msg').textContent=m;$('budget').value=budget?money(budget):'';render();autoAdd()}
+async function init(){
+  if(!window.claude)return local();
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  const uid=db&&user?await user.id():null;
+  if(!uid)return local();
+  const base='data/users/'+uid;let first=true;
+  store={add:(id,x)=>db.doc(base+'/'+id).set(x),del:id=>db.doc(base+'/'+id).delete(),budget:v=>db.doc(base+'/budget').set({value:v})};
+  db.collection(base).onSnapshot(s=>{
+    items={};budget=0;
+    s.docs.forEach(d=>{const x=d.data();if(d.id==='budget')budget=x.value;else items[d.id]=x});
+    if(first){first=false;ready('اطلاعات در حساب شما ذخیره می‌شود و فقط خودتان می‌بینید.')}else render();
+  },()=>{$('msg').textContent='خواندن اطلاعات ممکن نشد. صفحه را دوباره باز کنید.'});
+}
+function fromJalali(y,m,d){
+  for(;;d--){
+    const g=new Date(y+621,2,21,12);g.setDate(g.getDate()+(m<=7?(m-1)*31:(m-1)*30+6)+d-1);
+    for(let i=-3;i<=3;i++){const t=new Date(g);t.setDate(t.getDate()+i);if(part(t,'year')===y&&part(t,'month')===m&&part(t,'day')===d)return t}
+    if(d<2)return g;
+  }
+}
+const now=new Date();now.setHours(12,0,0,0);
+const opt=(v,t)=>new Option(t,v);
+for(let d=1;d<=31;d++)$('jd').add(opt(d,fa(d)));
+['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'].forEach((n,i)=>$('jm').add(opt(i+1,n)));
+for(let y=part(now,'year')-2;y<=part(now,'year')+1;y++)$('jy').add(opt(y,y.toLocaleString('fa-IR',{useGrouping:false})));
+$('jd').value=part(now,'day');$('jm').value=part(now,'month');$('jy').value=part(now,'year');
+function setDate(){const t=fromJalali(+$('jy').value,+$('jm').value,+$('jd').value);$('date').value=iso(t);$('jd').value=part(t,'day')}
+$('jd').onchange=$('jm').onchange=$('jy').onchange=setDate;setDate();
+$('f').onsubmit=async e=>{
+  e.preventDefault();if(!store)return;
+  const amount=num($('amount').value)/10,date=$('date').value;
+  if(!(amount>0)||!date){$('msg').textContent='مبلغ را به عدد و تاریخ را وارد کنید.';return}
+  const type=$('type').value;
+  const x={amount,date,type,acc:$('acc').value,cat:type==='in'?'واریز':$('cat').value,desc:$('desc').value.trim()};
+  view=parse(date);$('save').disabled=true;
+  const t=Date.now(),rep=$('rep').checked;
+  if(await run(async()=>{await store.add('e'+t,x);if(rep)await store.add('r'+t,{...x,kind:'rec',day:part(view,'day'),last:key(view)})})){$('amount').value=$('desc').value=$('sms').value='';$('rep').checked=false;$('msg').textContent='ثبت شد.';render()}
+  $('save').disabled=false;
+};
+for(const id of ['amount','ao','budget','fr','da','pa'])$(id).addEventListener('input',e=>{
+  const f=e.target,isD=c=>/[0-9۰-۹٠-٩]/.test(c);
+  const after=[...f.value.slice(f.selectionStart)].filter(isD).length;
+  const digits=[...f.value].filter(isD).join('').slice(0,15);
+  f.value=(f.value.trim().startsWith('-')?'-':'')+(digits?fa(num(digits)):'');
+  let p=f.value.length;for(let n=0;n<after&&p>0;){if(isD(f.value[--p]))n++}
+  f.setSelectionRange(p,p);
+});
+function tab(p){
+  document.querySelectorAll('section[data-p]').forEach(s=>s.hidden=s.dataset.p!==p);
+  document.querySelector('.hero').hidden=p!=='home'&&p!=='report';
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-current',b.dataset.t===p));
+  scrollTo(0,0);
+}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));tab('home');
+$('df').onsubmit=async e=>{
+  e.preventDefault();if(!store)return;
+  const who=$('dw').value.trim(),amount=num($('da').value)/10;
+  if(!who||!(amount>0)){$('msg').textContent='نام و مبلغ بدهی را وارد کنید.';return}
+  if(await run(()=>store.add(debtEdit||'d'+Date.now(),{kind:'debt',who,amount,due:$('dd').value.trim(),note:$('dn').value.trim()}))){$('dw').value=$('da').value=$('dd').value=$('dn').value='';debtEdit=null;$('msg').textContent='بدهی ثبت شد.';render()}
+};
+$('pf').onsubmit=async e=>{
+  e.preventDefault();if(!store)return;
+  const id=$('ps').value,d=items[id],paid=num($('pa').value)/10;
+  if(!d||!(paid>0)){$('msg').textContent='بدهی و مبلغ پرداختی را مشخص کنید.';return}
+  const left=d.amount-paid;
+  if(await run(()=>left<0.05?store.del(id):store.add(id,{...d,amount:left}))){$('pa').value='';$('msg').textContent=left<0.05?'بدهی تسویه شد.':'پرداخت ثبت شد.';render()}
+};
+$('fn').oninput=()=>$('fn').dataset.dirty='1';
+$('fnSave').onclick=async()=>{
+  if(!store)return;
+  if(await run(()=>store.add('fxnote',{kind:'note',text:$('fn').value}))){delete $('fn').dataset.dirty;$('msg').textContent='توضیحات ذخیره شد.';scrollTo(0,0);render()}
+};
+$('exp').onclick=async()=>{
+  if(!store)return;
+  const filename='daftar-backup-'+iso(new Date())+'.json',data=JSON.stringify({items,budget});
+  try{
+    if(window.claude){const dl=await claude.use('downloads');if(!dl)throw 0;await dl.save({filename,data})}
+    else{const a=el('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;document.body.append(a);a.click();a.remove()}
+    $('msg').textContent='فایل پشتیبان آماده شد.';
+  }catch(e){$('msg').textContent='فایل پشتیبان ذخیره نشد.'}
+  scrollTo(0,0);
+};
+$('imp').onchange=async()=>{
+  const f=$('imp').files[0];if(!f||!store)return;
+  try{
+    const s=JSON.parse(await f.text());if(!s||typeof s.items!=='object')throw 0;
+    for(const [id,x] of Object.entries(s.items))if(/^[\w-]+$/.test(id)&&x&&typeof x==='object')await store.add(id,x);
+    if(s.budget>0){await store.budget(s.budget);budget=s.budget}
+    $('msg').textContent='اطلاعات بازیابی شد.';render();
+  }catch(e){$('msg').textContent='این فایل پشتیبان خوانده نشد.'}
+  $('imp').value='';scrollTo(0,0);
+};
+$('xf').onsubmit=async e=>{
+  e.preventDefault();if(!store)return;
+  const cur=$('fc').value,qty=num($('fq').value.replace('٫','.').replace('/','.')),rate=num($('fr').value||'0');
+  if(!(qty>0)||!(rate>=0)){$('msg').textContent='مقدار ارز را درست وارد کنید.';$('fq').focus();return}
+  const id=fxEdit||'fx'+Date.now(),note=$('fm').value.trim(),at=items[id]?.at||iso(new Date());
+  if(await run(()=>store.add(id,{kind:'fx',cur,qty,rate,note,at}))){$('fq').value=$('fr').value=$('fm').value='';
+    fxEdit=null;$('msg').textContent='ارز ثبت شد.';render()}
+};
+$('af').onsubmit=async e=>{
+  e.preventDefault();if(!store)return;
+  const name=$('an').value.trim(),open=num($('ao').value||'0')/10;
+  if(!name||!Number.isFinite(open)){$('msg').textContent='نام حساب و موجودی را درست وارد کنید.';return}
+  if(await run(()=>store.add('a'+Date.now(),{kind:'acc',name,open}))){$('an').value=$('ao').value='';render()}
+};
+$('sms').oninput=()=>{
+  const t=$('sms').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const m=t.match(/(?:برداشت|خرید|واریز|مبلغ|انتقال)[^\d+\-\n]*[+\-]?\s*([\d,٬]+)/)||t.match(/[+\-]\s*([\d,٬]{4,})/)||t.match(/([\d,٬]{4,})\s*[+\-]/);
+  if(!m){$('msg').textContent=t?'مبلغ پیدا نشد؛ دستی وارد کنید.':'';return}
+  $('amount').value=fa(num(m[1]));
+  $('type').value=/واریز|\+\s*\d|\d\s*\+/.test(t)?'in':'out';
+  const a=Object.entries(items).find(([,x])=>x.kind==='acc'&&t.includes(x.name));if(a)$('acc').value=a[0];
+  $('msg').textContent='مبلغ (ریال) از پیامک برداشته شد. بررسی کنید و «ثبت» را بزنید.';
+};
+$('setB').onclick=async()=>{const v=num($('budget').value)/10;if(!(v>=0)){$('msg').textContent='بودجه را به عدد وارد کنید.';return}if(await run(()=>store.budget(v))){budget=v;render()}};
+$('prev').onclick=()=>{view=new Date(view);view.setDate(view.getDate()-part(view,'day'));render()};
+$('next').onclick=()=>{view=new Date(view);view.setDate(view.getDate()+32-part(view,'day'));render()};
+setTimeout(()=>{if(!store)$('msg').textContent='آماده‌سازی طول کشیده است. کمی صبر کنید.'},10000);
+render();init().catch(()=>{$('msg').textContent='برنامه آماده نشد. صفحه را دوباره باز کنید.'});
+</script>
+</body>
+</html>
